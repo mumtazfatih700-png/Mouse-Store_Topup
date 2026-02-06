@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mouse Store Topup - Semi Otomatis</title>
+  <style>
+    body {margin:0;font-family:Arial,Helvetica,sans-serif;background:#0f172a;color:#e5e7eb}
+    header {background:linear-gradient(135deg,#2563eb,#1e40af);padding:35px 15px;text-align:center}
+    .logo {width:130px;margin-bottom:10px}
+    .container {max-width:600px;margin:auto;padding:20px}
+    .card {background:#020617;border-radius:16px;padding:22px;box-shadow:0 15px 35px rgba(0,0,0,.4);margin-bottom:20px}
+    h2 {margin-top:0;text-align:center}
+    label {display:block;margin-top:15px;font-size:14px}
+    input,select {width:100%;padding:12px;margin-top:6px;border-radius:10px;border:none;font-size:14px}
+    button {margin-top:22px;width:100%;padding:14px;background:#22c55e;color:#022c22;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+    button:hover {background:#16a34a}
+    .small {font-size:13px;opacity:.8;margin-top:6px}
+    .status {font-weight:bold}
+    footer {text-align:center;font-size:12px;opacity:.7;margin-top:25px}
+  </style>
+</head>
+<body><header>
+  <img src="logo.png" class="logo" alt="Mouse Store Topup">
+  <h1>Mouse Store Topup</h1>
+  <p>Website Top Up Semi Otomatis • Aman & Profesional</p>
+</header><div class="container">  <div class="card">
+    <h2>Form Order Diamond ML</h2><label>User ID</label>
+<input id="userid" placeholder="12345678">
+
+<label>Server</label>
+<input id="server" placeholder="1234">
+
+<label>Nominal</label>
+<select id="nominal">
+  <option value="86 Diamond - 20.000">86 Diamond - Rp20.000</option>
+  <option value="172 Diamond - 38.000">172 Diamond - Rp38.000</option>
+  <option value="257 Diamond - 55.000">257 Diamond - Rp55.000</option>
+  <option value="344 Diamond - 72.000">344 Diamond - Rp72.000</option>
+  <option value="514 Diamond - 105.000">514 Diamond - Rp105.000</option>
+</select>
+
+<button onclick="buatOrder()">Buat Pesanan</button>
+<div class="small">Status awal: <span class="status">Pending</span></div>
+
+  </div>  <div class="card">
+    <h2>Status Pesanan</h2>
+    <div id="statusBox">Belum ada pesanan</div>
+  </div>  <div class="card">
+    <h2>Admin Panel (Sederhana)</h2>
+    <button onclick="setStatus('Diproses')">Tandai Diproses</button>
+    <button onclick="setStatus('Selesai')">Tandai Selesai</button>
+    <div class="small">* Untuk admin (di HP/Laptop yang sama)</div>
+  </div>  <footer>© 2026 Mouse Store Topup</footer>
+</div><script>
+  let order = null;
+
+  function buatOrder() {
+    const uid = userid.value;
+    const srv = server.value;
+    const nom = nominal.value;
+    if(!uid || !srv){alert('User ID & Server wajib diisi');return}
+
+    order = {uid,srv,nom,status:'Pending'};
+    localStorage.setItem('orderML', JSON.stringify(order));
+
+    const pesan = `Halo Mouse Store Topup,%0ASaya mau top up ML.%0A%0AID: ${uid}(${srv})%0ANominal: ${nom}%0AStatus: Pending`;
+    window.open('https://wa.me/6285846806084?text='+pesan,'_blank');
+
+    tampilStatus();
+  }
+
+  function tampilStatus(){
+    const data = JSON.parse(localStorage.getItem('orderML'));
+    if(!data){statusBox.innerHTML='Belum ada pesanan';return}
+    statusBox.innerHTML = `User ID: ${data.uid}(${data.srv})<br>Nominal: ${data.nom}<br>Status: <b>${data.status}</b>`;
+  }
+
+  function setStatus(st){
+    if(!order && !localStorage.getItem('orderML')){alert('Belum ada order');return}
+    order = JSON.parse(localStorage.getItem('orderML'));
+    order.status = st;
+    localStorage.setItem('orderML', JSON.stringify(order));
+    tampilStatus();
+  }
+
+  tampilStatus();
+</script></body>
+</html>
